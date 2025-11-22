@@ -166,7 +166,7 @@ static void SDL_ANDROID_SensorUpdate(SDL_Sensor *sensor)
         if (pollResult == LOOPER_ID_USER) {
             SDL_zero(event);
             while (ASensorEventQueue_getEvents(sensor->hwdata->eventqueue, &event, 1) > 0) {
-                SDL_PrivateSensorUpdate(sensor, event.data, SDL_arraysize(event.data));
+                SDL_PrivateSensorUpdate(sensor, 0, event.data, SDL_arraysize(event.data));
             }
         }
     }
